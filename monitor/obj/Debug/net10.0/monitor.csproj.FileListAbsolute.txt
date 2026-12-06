@@ -15,3 +15,12 @@
 /home/newton/Documents/GitHub/alerta_de_acoes/monitor/bin/Debug/net10.0/System.Reactive.dll
 /home/newton/Documents/GitHub/alerta_de_acoes/monitor/obj/Debug/net10.0/monitor.csproj.AssemblyReference.cache
 /home/newton/Documents/GitHub/alerta_de_acoes/monitor/obj/Debug/net10.0/monitor.csproj.Up2Date
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.csproj.AssemblyReference.cache
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.GeneratedMSBuildEditorConfig.editorconfig
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.AssemblyInfoInputs.cache
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.AssemblyInfo.cs
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.csproj.CoreCompileInputs.cache
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.sourcelink.json
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.dll
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/refint/monitor.dll
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.pdb

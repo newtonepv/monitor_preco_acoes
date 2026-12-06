@@ -1,8 +1,8 @@
 namespace Monitor.Data;
 
 public class Config{
-    string HostEmail {get; set; } = "";
-    string HostAppPassword {get; set; } = "";
-    string Recipient {get; set; } = "";
-    string StockPricesAPIKey {get; set; } = "";
+    public string HostEmail {get; set; } = "";
+    public string HostAppPassword {get; set; } = "";
+    public string Recipient {get; set; } = "";
+    public string StockPricesAPIKey {get; set; } = "";
 }
