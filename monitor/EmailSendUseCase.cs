@@ -7,25 +7,28 @@ using System.ComponentModel;
 
 public class EmailSendUseCase
 {
-    private string _host;
-    private string _appPassWord;
-    private string _recipient;
-    private SmtpClient _smtp;
+    private readonly string _host;
+    private readonly string _appPassWord;
+    private readonly string _recipient;
+    private readonly SmtpClient _smtp = new SmtpClient();
 
-    public static async Task<EmailSendUseCase> AsyncConstructor(string host, string appPassWord, string recipient){//factory para poder fazer um construtor assíncrono
-        EmailSendUseCase instance = new EmailSendUseCase();
-        await instance.Initialize(host, appPassWord, recipient); 
-        return instance;
-    }
-    private async Task Initialize(string host, string appPassWord, string recipient)
+    private EmailSendUseCase(string host, string appPassWord, string recipient)
     {
         _host = host;
         _appPassWord = appPassWord;
         _recipient = recipient;
-        _smtp = new SmtpClient();
+    }
+
+    public static async Task<EmailSendUseCase> AsyncConstructor(string host, string appPassWord, string recipient){//factory para poder fazer um construtor assíncrono
+        EmailSendUseCase instance = new EmailSendUseCase(host, appPassWord, recipient);
+        await instance.ConnectAsync();
+        return instance;
+    }
+
+    private async Task ConnectAsync()
+    {
         await _smtp.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
         await _smtp.AuthenticateAsync(_host, _appPassWord);
-    
     }
 
     public async void sendEmail(string emailSubject, string emailBody){

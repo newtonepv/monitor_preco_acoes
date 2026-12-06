@@ -24,3 +24,14 @@
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.dll
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/refint/monitor.dll
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.pdb
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/monitor
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/monitor.deps.json
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/monitor.runtimeconfig.json
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/monitor.dll
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/monitor.pdb
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/MailKit.dll
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/MimeKit.Core.dll
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/System.Reactive.dll
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.csproj.Up2Date
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.genruntimeconfig.cache
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/ref/monitor.dll
