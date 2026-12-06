@@ -1,4 +1,4 @@
-namespace Monitor;
+namespace Monitor.api;
 
 
 public interface IStockAPI{

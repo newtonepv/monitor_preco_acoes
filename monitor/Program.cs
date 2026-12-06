@@ -1,6 +1,7 @@
-﻿using Monitor;
+﻿
 using System.Text.Json;
-using Monitor.Data;
+using Monitor.data;
+using Monitor.useCase;
 
 if (args.Length<3){
 
@@ -32,7 +33,7 @@ if(args.Length>0){
     Config config = await ReadConfigs();
 
     EmailSendUseCase emailSendUseCase = await EmailSendUseCase.AsyncConstructor(config.HostEmail, config.HostAppPassword, config.Recipient);
-    StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase();
+    StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase(config.StockPricesAPIKey);
 
     monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, price => emailSendUseCase.SendEmail($"O preço da ação {stockName}",$"O preço está em: {price}"), error => Console.WriteLine(error));
 

@@ -1,5 +1,6 @@
-namespace Monitor;
+namespace Monitor.repository;
 using System;
+using Monitor.api;
 using System.Reactive.Linq;
 public class StockPriceRepositoryImpl: IStockPriceRepository
 {

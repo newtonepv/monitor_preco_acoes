@@ -1,4 +1,4 @@
-namespace Monitor;
+namespace Monitor.api;
 using System;
 
 public static class RandomExtensions

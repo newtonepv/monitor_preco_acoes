@@ -1,4 +1,4 @@
-namespace Monitor.Data;
+namespace Monitor.data;
 
 public class Config{
     public string HostEmail {get; set; } = "";

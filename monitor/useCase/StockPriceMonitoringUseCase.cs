@@ -1,15 +1,17 @@
+namespace Monitor.useCase;
 using System.Reactive.Linq;
+using Monitor.repository;
+using Monitor.api;
 
-namespace Monitor;
 
 class StockPriceMonitoringUseCase
 {
     private readonly IStockPriceRepository _stockPriceRepo;
     private bool _isOutOfBounds;
     private IDisposable? _subscription;
-    public StockPriceMonitoringUseCase()
+    public StockPriceMonitoringUseCase(string apiKey)
     {
-        _stockPriceRepo = new StockPriceRepositoryImpl(new StockAPIMock()); //usando API mockada
+        _stockPriceRepo = new StockPriceRepositoryImpl(new StockApiImpl(apiKey)); //usando API mockada
         _isOutOfBounds = false;
     }
 

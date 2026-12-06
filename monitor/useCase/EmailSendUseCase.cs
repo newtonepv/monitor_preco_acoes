@@ -1,4 +1,4 @@
-namespace Monitor;
+namespace Monitor.useCase;
 
 using MailKit.Net.Smtp;
 using MailKit.Security;

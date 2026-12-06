@@ -1,4 +1,4 @@
-namespace Monitor;
+namespace Monitor.repository;
 using System;
 
 public interface IStockPriceRepository{
