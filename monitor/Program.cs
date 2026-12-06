@@ -1,6 +1,6 @@
-﻿
-
-using Monitor;
+﻿using Monitor;
+using System.Text.Json;
+using Monitor.Data;
 
 if (args.Length<3){
 
@@ -13,8 +13,19 @@ if(args.Length>0){
     double upperBound = Double.Parse(args[1]);
     double lowerBound = Double.Parse(args[2]);
 
+    JsonSerializerOptions options = new JsonSerializerOptions();
+    options.PropertyNameCaseInsensitive = true;
+
+    string json = await File.ReadAllTextAsync("config.json");
+
+    var config = JsonSerializer.Deserialize<Config>(json);
+
+    
+
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase();
     monitoringUseCase.monitorStockPrice("PETR4", upperBound, lowerBound, price => Console.WriteLine(price), error => Console.WriteLine(error));
     Console.ReadKey(intercept: true);
     monitoringUseCase.stopMonitoringStockPrice();
+
+
 }

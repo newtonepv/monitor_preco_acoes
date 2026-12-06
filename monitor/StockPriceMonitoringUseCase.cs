@@ -29,7 +29,7 @@ class StockPriceMonitoringUseCase
                     _isOutOfBounds = false;
                 }
             },
-            error => errorCallback(error.ToString())
+            error => errorCallback(error.ToString());
         );
     }
     public void stopMonitoringStockPrice()
