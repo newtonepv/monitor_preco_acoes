@@ -35,8 +35,8 @@ if(args.Length>0){
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase();
 
     monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, price => emailSendUseCase.SendEmail($"O preço da ação {stockName}",$"O preço está em: {price}"), error => Console.WriteLine(error));
+
     Console.ReadKey(intercept: true);
     monitoringUseCase.StopMonitoringStockPrice();
-
-
+    emailSendUseCase.DisconnectEmail
 }
