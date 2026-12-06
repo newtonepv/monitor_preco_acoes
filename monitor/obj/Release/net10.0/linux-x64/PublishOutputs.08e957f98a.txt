@@ -1,0 +1,2 @@
+/home/newton/Documents/GitHub/alerta_de_acoes/monitor/bin/Release/net10.0/linux-x64/publish/monitor.pdb
+/home/newton/Documents/GitHub/alerta_de_acoes/monitor/bin/Release/net10.0/linux-x64/publish/monitor
