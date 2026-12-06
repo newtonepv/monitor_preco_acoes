@@ -8,11 +8,11 @@ public class StockPriceRepositoryImpl: IStockPriceRepository
     {
         _stockAPI = stockAPI;
     }
-    public IObservable<double> observeStock(string stock)
+    public IObservable<double> ObserveStock(string stock)
     {
         return Observable
                         .Timer(TimeSpan.Zero, TimeSpan.FromSeconds(5))//começa no 0
-                        .Select(_ => Observable.FromAsync(ct => _stockAPI.getStockValue(stock,ct)))
+                        .Select(_ => Observable.FromAsync(ct => _stockAPI.GetStockValue(stock,ct)))
                         .Concat()//só roda denovo depois que a API retornar (evitando multiplas threads)
                         .DistinctUntilChanged();
     }

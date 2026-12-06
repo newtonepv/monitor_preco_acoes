@@ -20,7 +20,7 @@ public class StockAPIMock : IStockAPI{
     {
         _random = new Random(64);
     }
-    public async Task<double> getStockValue(string stockName, CancellationToken ct = default){
+    public async Task<double> GetStockValue(string stockName, CancellationToken ct = default){
         await Task.Delay(200, ct); // simulando demora da rede
         return _random.NextGaussian(30, 1);
     }

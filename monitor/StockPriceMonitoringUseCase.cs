@@ -14,15 +14,16 @@ class StockPriceMonitoringUseCase
     }
 
 
-    public void monitorStockPrice(string stockName, double upperBound, double lowerBound, Action<double> outOfBoundsCallback, Action<string> errorCallback)
+    public void MonitorStockPrice(string stockName, double upperBound, double lowerBound, Action<double> outOfBoundsCallback, Action<string> errorCallback)
     {
-        _subscription = _stockPriceRepo.observeStock(stockName).Subscribe(
+        _subscription = _stockPriceRepo.ObserveStock(stockName).Subscribe(
             price =>
             {
                 if( (price > upperBound || price < lowerBound) && !_isOutOfBounds )
                 {
                     _isOutOfBounds = true;
                     outOfBoundsCallback(price);
+                    Console.WriteLine("Enviou email");
                 }
                 else if (_isOutOfBounds)
                 {
@@ -32,7 +33,7 @@ class StockPriceMonitoringUseCase
             error => errorCallback(error.ToString())
         );
     }
-    public void stopMonitoringStockPrice()
+    public void StopMonitoringStockPrice()
     {
         _subscription?.Dispose();
         _subscription = null; //no nosso caso não precisa mas se pra frente quisermos continuar o programa, isso permite remonitorar uma ação

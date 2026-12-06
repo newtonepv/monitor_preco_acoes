@@ -9,7 +9,7 @@ if (args.Length<3){
 
 } //este caso é um erro porque não existem argumentos suficientes para rodar a funcionalidade básica 
 
-async Task<Config> readConfigs()
+async Task<Config> ReadConfigs()
 {
     JsonSerializerOptions options = new JsonSerializerOptions();
     options.PropertyNameCaseInsensitive = true;
@@ -23,19 +23,20 @@ async Task<Config> readConfigs()
     }
     return config!;
 }
+
 if(args.Length>0){
     string stockName = args[0];
     double upperBound = Double.Parse(args[1]);
     double lowerBound = Double.Parse(args[2]);
     
-    Config config = await readConfigs();
+    Config config = await ReadConfigs();
 
-    Console.WriteLine($"{config.HostEmail}");
-
+    EmailSendUseCase emailSendUseCase = await EmailSendUseCase.AsyncConstructor(config.HostEmail, config.HostAppPassword, config.Recipient);
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase();
-    monitoringUseCase.monitorStockPrice("PETR4", upperBound, lowerBound, price => Console.WriteLine(price), error => Console.WriteLine(error));
+
+    monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, price => emailSendUseCase.SendEmail($"O preço da ação {stockName}",$"O preço está em: {price}"), error => Console.WriteLine(error));
     Console.ReadKey(intercept: true);
-    monitoringUseCase.stopMonitoringStockPrice();
+    monitoringUseCase.StopMonitoringStockPrice();
 
 
 }

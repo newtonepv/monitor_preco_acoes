@@ -2,5 +2,5 @@ namespace Monitor;
 using System;
 
 public interface IStockPriceRepository{
-    IObservable<double> observeStock(string stock);
+    IObservable<double> ObserveStock(string stock);
 }
