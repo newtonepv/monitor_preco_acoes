@@ -46,7 +46,7 @@ public class EmailSendUseCase
         await MailKit.IMailTransportExtensions.SendAsync(_smtp, message);
 
     }
-    public async void SisconnectEmail(){
+    public async void DisconnectEmail(){
         await _smtp.DisconnectAsync(true);
     }
 }
