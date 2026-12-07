@@ -38,7 +38,6 @@ packages/
 # Compiled / debug artifacts
 *.pdb
 *.dll
-*.exe
 *.mdb
 *.cache
 *.log
