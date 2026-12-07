@@ -3,12 +3,25 @@ using System.Text.Json;
 using Monitor.data;
 using Monitor.useCase;
 
-if (args.Length<3){
-
-    Console.WriteLine($"O programa vai fechar porque faltam {3-args.Length} argumentos, você precisa informar:\n- O ticker da ação na B3\n- O limite superior para ativar o alarme\n- O limite inferior para ativar o alarme");
-    Environment.Exit(1);
-
-} //este caso é um erro porque não existem argumentos suficientes para rodar a funcionalidade básica 
+void PrintStockInfo(StockQuote quote)
+{
+    Console.WriteLine($"Símbolo: {quote.Symbol}");
+    Console.WriteLine($"Nome: {quote.LongName ?? quote.ShortName}");
+    Console.WriteLine($"Moeda: {quote.Currency}");
+    Console.WriteLine($"Preço atual: {quote.RegularMarketPrice}");
+    Console.WriteLine($"Variação: {quote.RegularMarketChange}");
+    Console.WriteLine($"Variação %: {quote.RegularMarketChangePercent}");
+    Console.WriteLine($"Abertura: {quote.RegularMarketOpen}");
+    Console.WriteLine($"Fechamento anterior: {quote.RegularMarketPreviousClose}");
+    Console.WriteLine($"Máxima do dia: {quote.RegularMarketDayHigh}");
+    Console.WriteLine($"Mínima do dia: {quote.RegularMarketDayLow}");
+    Console.WriteLine($"Máxima 52 semanas: {quote.FiftyTwoWeekHigh}");
+    Console.WriteLine($"Mínima 52 semanas: {quote.FiftyTwoWeekLow}");
+    Console.WriteLine($"Volume: {quote.RegularMarketVolume}");
+    Console.WriteLine($"Valor de mercado: {quote.MarketCap}");
+    Console.WriteLine($"Limite superior sugerido: {quote.RegularMarketDayHigh ?? quote.FiftyTwoWeekHigh}");
+    Console.WriteLine($"Limite inferior sugerido: {quote.RegularMarketDayLow ?? quote.FiftyTwoWeekLow}");
+}
 
 async Task<Config> ReadConfigs()
 {
@@ -19,25 +32,54 @@ async Task<Config> ReadConfigs()
     Config? config = JsonSerializer.Deserialize<Config>(json, options);
     if(config == null)
     {
+        Console.WriteLine("Preencha corretamente as configurações");
         Environment.Exit(1);
-        //tratar exeção
     }
     return config!;
 }
+if (args.Length != 3 && args.Length != 1)
+{
+    Console.WriteLine($"faltam {3-args.Length} argumentos, você precisa informar:\n- O ticker da ação na B3\n- O limite superior para ativar o alarme\n- O limite inferior para ativar o alarme");
+}
+if (args.Length==1){
+    
+    Config config = await ReadConfigs();
 
-if(args.Length>0){
+    StockInfoUseCase stockInfoUseCase = new StockInfoUseCase(config.StockPricesAPIKey);
+
+    StockInfo? stockInfo = await stockInfoUseCase.GetStockInfo(args[0]);
+
+    if(stockInfo!= null){ 
+        PrintStockInfo(stockInfo.Results.Last());
+    }
+}
+if(args.Length==3){
     string stockName = args[0];
-    double upperBound = Double.Parse(args[1]);
-    double lowerBound = Double.Parse(args[2]);
+    double upperBound = 0.0;
+    double lowerBound = 0.0;
+    try{
+        upperBound = Double.Parse(args[1]);
+        lowerBound = Double.Parse(args[2]);
+    }catch (Exception){
+        Console.WriteLine("Escreva corretamente 2 decimais\nUm exemplo correto de entrada é: 'PETR 42,88 40,10'");
+        Environment.Exit(1);
+    }
     
     Config config = await ReadConfigs();
 
     EmailSendUseCase emailSendUseCase = await EmailSendUseCase.AsyncConstructor(config.HostEmail, config.HostAppPassword, config.Recipient);
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase(config.StockPricesAPIKey);
 
-    monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, price => emailSendUseCase.SendEmail($"O preço da ação {stockName}",$"O preço está em: {price}"), error => Console.WriteLine(error));
+    monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, 
+                                                                    async price => await emailSendUseCase.SendEmail($"O preço da ação {stockName}",$"O preço está em: {price}"),
+                                                                    async error => 
+                                                                    {
+                                                                        monitoringUseCase.StopMonitoringStockPrice();
+                                                                        await emailSendUseCase.DisconnectEmail();
+                                                                        Environment.Exit(1);
+                                                                    });
 
     Console.ReadKey(intercept: true);
     monitoringUseCase.StopMonitoringStockPrice();
-    emailSendUseCase.DisconnectEmail();
+    await emailSendUseCase.DisconnectEmail();
 }

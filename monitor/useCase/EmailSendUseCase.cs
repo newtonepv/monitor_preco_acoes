@@ -31,7 +31,7 @@ public class EmailSendUseCase
         await _smtp.AuthenticateAsync(_host, _appPassWord);
     }
 
-    public async void SendEmail(string emailSubject, string emailBody){
+    public async Task SendEmail(string emailSubject, string emailBody){
         MimeMessage message = new MimeMessage();
         message.From.Add(new MailboxAddress("Monitor de ações", _host));
         message.To.Add(new MailboxAddress("Destinatário", _recipient));
@@ -46,7 +46,7 @@ public class EmailSendUseCase
         await MailKit.IMailTransportExtensions.SendAsync(_smtp, message);
 
     }
-    public async void DisconnectEmail(){
+    public async Task DisconnectEmail(){
         await _smtp.DisconnectAsync(true);
     }
 }

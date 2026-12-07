@@ -11,7 +11,7 @@ class StockPriceMonitoringUseCase
     private IDisposable? _subscription;
     public StockPriceMonitoringUseCase(string apiKey)
     {
-        _stockPriceRepo = new StockPriceRepositoryImpl(new StockApiImpl(apiKey)); //usando API mockada
+        _stockPriceRepo = new StockPriceRepositoryImpl(new StockApiImpl(apiKey)); 
         _isOutOfBounds = false;
     }
 

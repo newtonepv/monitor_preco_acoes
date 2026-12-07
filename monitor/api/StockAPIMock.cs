@@ -1,4 +1,5 @@
 namespace Monitor.api;
+using Monitor.data;
 using System;
 
 public static class RandomExtensions
@@ -23,5 +24,8 @@ public class StockAPIMock : IStockAPI{
     public async Task<double> GetStockValue(string stockName, CancellationToken ct = default){
         await Task.Delay(200, ct); // simulando demora da rede
         return _random.NextGaussian(30, 1);
+    }
+    public async Task<StockInfo?> GetStockInfo(string stockName, CancellationToken ct = default){
+        return new StockInfo();
     }
 }

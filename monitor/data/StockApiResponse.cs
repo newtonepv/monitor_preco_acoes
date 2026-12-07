@@ -1,5 +1,5 @@
 namespace Monitor.data;
-public class StockAPIResponse
+public class StockInfo
 {
     public List<StockQuote> Results { get; set; } = new();
     public DateTime RequestedAt { get; set; }

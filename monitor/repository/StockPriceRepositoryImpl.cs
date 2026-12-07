@@ -1,7 +1,8 @@
 namespace Monitor.repository;
 using System;
-using Monitor.api;
 using System.Reactive.Linq;
+using Monitor.api;
+using Monitor.data;
 public class StockPriceRepositoryImpl: IStockPriceRepository
 {
     private readonly IStockAPI _stockAPI;
@@ -16,5 +17,9 @@ public class StockPriceRepositoryImpl: IStockPriceRepository
                         .Select(_ => Observable.FromAsync(ct => _stockAPI.GetStockValue(stock,ct)))
                         .Concat()//só roda denovo depois que a API retornar (evitando multiplas threads)
                         .DistinctUntilChanged();
+    }
+    public async Task<StockInfo?> GetStockInfo(string stock)
+    {
+        return await _stockAPI.GetStockInfo(stock);
     }
 }
