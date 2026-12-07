@@ -98,7 +98,7 @@ if(args.Length==3){
 
     EmailSendUseCase emailSendUseCase;
     try{
-        emailSendUseCase = await EmailSendUseCase.AsyncConstructor(config.HostEmail, config.HostAppPassword, config.Recipient);
+        emailSendUseCase = await EmailSendUseCase.AsyncConstructor(config.HostEmail, config.HostAppPassword, config.Recipient, config.SmtpHost, config.SmtpPort);
     } catch (Exception e) when(e is MailKit.Net.Smtp.SmtpProtocolException)
     {
         Console.WriteLine("Corrija os dados sobre o host e a senha do app");

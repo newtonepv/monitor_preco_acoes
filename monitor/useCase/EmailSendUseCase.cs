@@ -19,15 +19,15 @@ public class EmailSendUseCase
         _recipient = recipient;
     }
 
-    public static async Task<EmailSendUseCase> AsyncConstructor(string host, string appPassWord, string recipient){//factory para poder fazer um construtor assíncrono
+    public static async Task<EmailSendUseCase> AsyncConstructor(string host, string appPassWord, string recipient, string smtpHost, int smtpPort){//factory para poder fazer um construtor assíncrono
         EmailSendUseCase instance = new EmailSendUseCase(host, appPassWord, recipient);
-        await instance.ConnectAsync();
+        await instance.ConnectAsync(smtpHost, smtpPort);
         return instance;
     }
 
-    private async Task ConnectAsync()
+    private async Task ConnectAsync(string smtpHost, int smtpPort)
     {   
-        await _smtp.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
+        await _smtp.ConnectAsync(smtpHost, smtpPort, SecureSocketOptions.Auto);
         await _smtp.AuthenticateAsync(_host, _appPassWord);
         
     }

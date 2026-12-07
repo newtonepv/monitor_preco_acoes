@@ -31,6 +31,7 @@ As configurações são definidas no arquivo config.json:
 | `StockPricesAPIKey` | Chave API da brapi.dev, usado para consultar o valor das cotações, a api é gratis, apenas precisa criar conta.|
 | `BrokerURL` | Link enviadoo no e-mail para facilitar o acesso à sua corretora, home broker, o link pode ser o que você quiser. |
 | `TimeoutMinutes` | Número inteiro de minutos de espera depois de um alerta antes de verificar de novo. |
+| `SmtpHost` / `SmtpPort` | Servidor e porta SMTP (padrão: `smtp.gmail.com` e `587`). |
 
 
 ## Como usar

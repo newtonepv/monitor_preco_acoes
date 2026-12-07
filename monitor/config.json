@@ -4,5 +4,7 @@
 "Recipient": "",
 "StockPricesAPIKey" : "",
 "BrokerURL" : "",
-"TimeoutMinutes" : 1
+"TimeoutMinutes" : 1,
+"SmtpHost" : "",
+"SmtpPort" : 0
 }

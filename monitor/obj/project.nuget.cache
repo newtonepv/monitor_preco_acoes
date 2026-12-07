@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "nASmZlYpikY=",
+  "dgSpecHash": "O8kbEhss8tI=",
   "success": true,
   "projectFilePath": "/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/monitor.csproj",
   "expectedPackageFiles": [
@@ -8,9 +8,8 @@
     "/home/newton/.nuget/packages/microsoft.net.illink.tasks/10.0.15/microsoft.net.illink.tasks.10.0.15.nupkg.sha512",
     "/home/newton/.nuget/packages/mimekit.core/5.0.0/mimekit.core.5.0.0.nupkg.sha512",
     "/home/newton/.nuget/packages/system.reactive/7.0.0/system.reactive.7.0.0.nupkg.sha512",
-    "/home/newton/.nuget/packages/microsoft.netcore.app.runtime.win-x64/10.0.15/microsoft.netcore.app.runtime.win-x64.10.0.15.nupkg.sha512",
-    "/home/newton/.nuget/packages/microsoft.aspnetcore.app.runtime.win-x64/10.0.15/microsoft.aspnetcore.app.runtime.win-x64.10.0.15.nupkg.sha512",
-    "/home/newton/.nuget/packages/microsoft.netcore.app.host.win-x64/10.0.15/microsoft.netcore.app.host.win-x64.10.0.15.nupkg.sha512"
+    "/home/newton/.nuget/packages/microsoft.netcore.app.runtime.linux-x64/10.0.15/microsoft.netcore.app.runtime.linux-x64.10.0.15.nupkg.sha512",
+    "/home/newton/.nuget/packages/microsoft.aspnetcore.app.runtime.linux-x64/10.0.15/microsoft.aspnetcore.app.runtime.linux-x64.10.0.15.nupkg.sha512"
   ],
   "logs": []
 }
