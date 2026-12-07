@@ -2,5 +2,6 @@
 "HostEmail": "",
 "HostAppPassword" : "",
 "Recipient": "",
-"StockPricesAPIKey" : ""
+"StockPricesAPIKey" : "",
+"BrokerURL" : ""
 }

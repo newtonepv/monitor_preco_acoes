@@ -26,9 +26,10 @@ public class EmailSendUseCase
     }
 
     private async Task ConnectAsync()
-    {
+    {   
         await _smtp.ConnectAsync("smtp.gmail.com", 587, SecureSocketOptions.StartTls);
         await _smtp.AuthenticateAsync(_host, _appPassWord);
+        
     }
 
     public async Task SendEmail(string emailSubject, string emailBody){
@@ -43,7 +44,12 @@ public class EmailSendUseCase
         
         message.Body = body.ToMessageBody();
         
-        await MailKit.IMailTransportExtensions.SendAsync(_smtp, message);
+        try{
+            await MailKit.IMailTransportExtensions.SendAsync(_smtp, message);
+        }catch(Exception)
+        {
+            Console.WriteLine("Corrija o email do destinatário");
+        }
 
     }
     public async Task DisconnectEmail(){

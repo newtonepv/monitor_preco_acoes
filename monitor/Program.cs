@@ -3,6 +3,26 @@ using System.Text.Json;
 using Monitor.data;
 using Monitor.useCase;
 
+string emailHtmlBodyMaker(double price, string stockName, double lowerBound, double upperBound, string brokerURL)
+{
+    return $@"
+                <h3>Alerta: {stockName} saiu dos limites</h3>
+                <p>Preço atual: <b>{price}</b></p>
+                <ul>          
+                    <li>Limite superior: {upperBound}</li>
+                    <li>Limite inferior: {lowerBound}</li>
+                </ul>
+                <p><a href=""{brokerURL}"">Link customizado informado por você</a></p>";
+}
+string emailTextBodyMaker(double price, string stockName, double lowerBound, double upperBound, string brokerURL)
+{
+    return $"Alerta: {stockName} saiu dos limites.\n" +
+                        $"Preço atual: {price}\n" +
+                        $"Limite superior: {upperBound}\n" +
+                        $"Limite inferior: {lowerBound}\n" +
+                        $"Acesse seu broker: {brokerURL}";
+}
+
 void PrintStockInfo(StockQuote quote)
 {
     Console.WriteLine($"Símbolo: {quote.Symbol}");
@@ -55,19 +75,27 @@ if (args.Length==1){
 }
 if(args.Length==3){
     string stockName = args[0];
-    double upperBound = 0.0;
-    double lowerBound = 0.0;
+    double upperBound;
+    double lowerBound;
     try{
         upperBound = Double.Parse(args[1]);
         lowerBound = Double.Parse(args[2]);
     }catch (Exception){
         Console.WriteLine("Escreva corretamente 2 decimais\nUm exemplo correto de entrada é: 'PETR 42,88 40,10'");
-        Environment.Exit(1);
+        return;
     }
     
     Config config = await ReadConfigs();
 
-    EmailSendUseCase emailSendUseCase = await EmailSendUseCase.AsyncConstructor(config.HostEmail, config.HostAppPassword, config.Recipient);
+    EmailSendUseCase emailSendUseCase;
+    try{
+        emailSendUseCase = await EmailSendUseCase.AsyncConstructor(config.HostEmail, config.HostAppPassword, config.Recipient);
+    } catch (Exception e) when(e is MailKit.Net.Smtp.SmtpProtocolException)
+    {
+        Console.WriteLine("Corrija os dados sobre o host e a senha do app");
+        return;
+    }
+        
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase(config.StockPricesAPIKey);
 
     monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, 

@@ -34,14 +34,15 @@ public class StockApiImpl: IStockAPI
     }
     public async Task<StockInfo?> GetStockInfo(string stockName, CancellationToken ct = default)
     {
-        StockInfo? response = await _http.GetFromJsonAsync<StockInfo>($"quote/{stockName}", ct);
-        if (response != null && response.Results.Count > 0)
+        StockInfo? response;
+        try
         {
-          return response;
+        response = await _http.GetFromJsonAsync<StockInfo>($"quote/{stockName}", ct);
+        return response;
         }
-        else
+        catch (HttpRequestException e) when (e.StatusCode == System.Net.HttpStatusCode.NotFound)
         {
-            Console.WriteLine($"Houve um erro ao obter a cotação, provavelmente o ticker {stockName} não existe na B3.");
+            Console.WriteLine($"O ticker {stockName} não existe na B3.");
             return null;
         }
     }
