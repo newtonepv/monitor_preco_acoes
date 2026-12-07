@@ -123,6 +123,6 @@ Eu utilizei a IA apenas para pesquisas que fossem durar muito tempo para achar e
 
 O resto eu peguei por documentações ou as vezes a IA do google já respondia quando eu pesquisava.
 
-## Justificativa da arquitetura
-Eu utilizei esta arquitetura porque acho que ela escala bem para este caso, por exemplo, no caso da interface de API permite trocar dentre a api mock e a api normal sem mudar muito no código, depois, se precisar fazer testes, facilita os testes unitários.
+## Justificativa da arquitetura adotada
+Eu utilizei essa arquitetura (em camadas) porque acho que ela escala bem para este caso, por exemplo, no caso da interface de API permite trocar dentre a api mock e a api normal sem mudar muito no código, depois, se precisar fazer testes, facilita os testes unitários.
 Aprendi este padrão quando trabalhava no banco btg pactual. Entendo que talvez não seja necessária a API do repositório por agora, mas se o programa for escalar e precisarem ser feitos testes, vai facilitar colocar eles no código pois só vai precisar mudar uma linha nos  useCase que chamam ele. 
