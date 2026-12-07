@@ -9,8 +9,8 @@ string emailHtmlBodyMaker(double price, string stockName, double lowerBound, dou
                 <h3>Alerta: {stockName} saiu dos limites</h3>
                 <p>Preço atual: <b>{price}</b></p>
                 <ul>          
-                    <li>Limite superior: {upperBound}</li>
-                    <li>Limite inferior: {lowerBound}</li>
+                    <li>Limite superior: {upperBound.ToString()}</li>
+                    <li>Limite inferior: {lowerBound.ToString()}</li>
                 </ul>
                 <p><a href=""{brokerURL}"">Link customizado informado por você</a></p>";
 }
@@ -18,8 +18,8 @@ string emailTextBodyMaker(double price, string stockName, double lowerBound, dou
 {
     return $"Alerta: {stockName} saiu dos limites.\n" +
                         $"Preço atual: {price}\n" +
-                        $"Limite superior: {upperBound}\n" +
-                        $"Limite inferior: {lowerBound}\n" +
+                        $"Limite superior: {upperBound.ToString()}\n" +
+                        $"Limite inferior: {lowerBound.ToString()}\n" +
                         $"Acesse seu broker: {brokerURL}";
 }
 
@@ -78,10 +78,10 @@ if(args.Length==3){
     double upperBound;
     double lowerBound;
     try{
-        upperBound = Double.Parse(args[1]);
-        lowerBound = Double.Parse(args[2]);
+        upperBound = Double.Parse(args[1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture);
+        lowerBound = Double.Parse(args[2], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture);
     }catch (Exception){
-        Console.WriteLine("Escreva corretamente 2 decimais\nUm exemplo correto de entrada é: 'PETR 42,88 40,10'");
+        Console.WriteLine("Escreva corretamente 2 decimais, com ponto e sem vírgula\nUm exemplo correto de entrada é: 'PETR4 42.88 40.10'");
         return;
     }
     
@@ -99,7 +99,9 @@ if(args.Length==3){
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase(config.StockPricesAPIKey);
 
     monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, 
-                                                                    async price => await emailSendUseCase.SendEmail($"O preço da ação {stockName}",$"O preço está em: {price}"),
+                                                                    async price => await emailSendUseCase.SendEmail($"O preço da ação {stockName} esta fora dos limites que você estabeleceu", 
+                                                                                                                    emailTextBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL), 
+                                                                                                                    emailHtmlBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL)),
                                                                     async error => 
                                                                     {
                                                                         monitoringUseCase.StopMonitoringStockPrice();

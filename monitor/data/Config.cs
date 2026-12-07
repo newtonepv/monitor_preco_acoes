@@ -5,4 +5,5 @@ public class Config{
     public string HostAppPassword {get; set; } = "";
     public string Recipient {get; set; } = "";
     public string StockPricesAPIKey {get; set; } = "";
+    public string BrokerURL {get; set; } = "";
 }

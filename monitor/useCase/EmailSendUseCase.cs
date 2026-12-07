@@ -32,15 +32,15 @@ public class EmailSendUseCase
         
     }
 
-    public async Task SendEmail(string emailSubject, string emailBody){
+    public async Task SendEmail(string emailSubject, string emailBodyTxt, string emailBodyHtml){
         MimeMessage message = new MimeMessage();
         message.From.Add(new MailboxAddress("Monitor de ações", _host));
         message.To.Add(new MailboxAddress("Destinatário", _recipient));
         message.Subject = emailSubject;
         
         BodyBuilder body = new BodyBuilder();
-        body.TextBody = emailBody;
-        body.HtmlBody = emailBody;
+        body.TextBody = emailBodyTxt;
+        body.HtmlBody = emailBodyHtml;
         
         message.Body = body.ToMessageBody();
         
