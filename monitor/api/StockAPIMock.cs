@@ -17,7 +17,7 @@ public static class RandomExtensions
 
 public class StockAPIMock : IStockAPI{
     private Random _random;
-    public StockAPIMock()
+    public StockAPIMock(string apiKey)
     {
         _random = new Random(64);
     }

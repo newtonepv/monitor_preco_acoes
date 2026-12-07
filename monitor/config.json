@@ -3,5 +3,6 @@
 "HostAppPassword" : "",
 "Recipient": "",
 "StockPricesAPIKey" : "",
-"BrokerURL" : ""
+"BrokerURL" : "",
+"TimeoutMinutes" : 1
 }

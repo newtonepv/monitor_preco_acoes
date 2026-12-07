@@ -49,7 +49,16 @@ async Task<Config> ReadConfigs()
     options.PropertyNameCaseInsensitive = true;
 
     string json = await File.ReadAllTextAsync("config.json");
-    Config? config = JsonSerializer.Deserialize<Config>(json, options);
+    Config? config = null;
+    try
+    {
+        config = JsonSerializer.Deserialize<Config>(json, options);
+    }
+    catch (JsonException e) when (string.Equals(e.Path, "$.TimeoutMinutes", StringComparison.OrdinalIgnoreCase))
+    {
+        Console.WriteLine("Digite um numero inteiro no campo 'TimeoutMinutes' do config.json");
+        Environment.Exit(1);
+    }
     if(config == null)
     {
         Console.WriteLine("Preencha corretamente as configurações");
@@ -98,7 +107,7 @@ if(args.Length==3){
         
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase(config.StockPricesAPIKey);
 
-    monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, 
+    monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, config.TimeoutMinutes,
                                                                     async price => await emailSendUseCase.SendEmail($"O preço da ação {stockName} esta fora dos limites que você estabeleceu", 
                                                                                                                     emailTextBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL), 
                                                                                                                     emailHtmlBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL)),

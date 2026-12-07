@@ -7,29 +7,23 @@ using Monitor.api;
 class StockPriceMonitoringUseCase
 {
     private readonly IStockPriceRepository _stockPriceRepo;
-    private bool _isOutOfBounds;
     private IDisposable? _subscription;
     public StockPriceMonitoringUseCase(string apiKey)
     {
         _stockPriceRepo = new StockPriceRepositoryImpl(new StockApiImpl(apiKey)); 
-        _isOutOfBounds = false;
     }
 
 
-    public void MonitorStockPrice(string stockName, double upperBound, double lowerBound, Action<double> outOfBoundsCallback, Action<string> errorCallback)
+    public void MonitorStockPrice(string stockName, double upperBound, double lowerBound, int timeoutMinutes,Action<double> outOfBoundsCallback, Action<string> errorCallback)
     {
         _subscription = _stockPriceRepo.ObserveStock(stockName).Subscribe(
             price =>
             {
-                if( (price > upperBound || price < lowerBound) && !_isOutOfBounds )
+                if( price > upperBound || price < lowerBound)
                 {
-                    _isOutOfBounds = true;
                     outOfBoundsCallback(price);
-                    Console.WriteLine("Enviou email");
-                }
-                else if (_isOutOfBounds)
-                {
-                    _isOutOfBounds = false;
+                    Console.WriteLine($"Enviou email, aguardando {timeoutMinutes} para monitorar denovo");
+                    Task.Delay(TimeSpan.FromMinutes(timeoutMinutes)).Wait();
                 }
             },
             error => errorCallback(error.ToString())
