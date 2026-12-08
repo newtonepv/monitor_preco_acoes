@@ -74,9 +74,9 @@ async Task<Config> ReadConfigs()
     {
         config = JsonSerializer.Deserialize<Config>(json, options);
     }
-    catch (JsonException e) when (string.Equals(e.Path, "$.TimeoutMinutes", StringComparison.OrdinalIgnoreCase))
+    catch (JsonException e) when (e.Message.Contains("The JSON value could not be converted to System.Int32"))
     {
-        Console.WriteLine("Digite um numero inteiro no campo 'TimeoutMinutes' do config.json");
+        Console.WriteLine("Digite um numero inteiro no campo 'TimeoutMinutes' e no campo 'SmtpPort' do config.json");
         Environment.Exit(1);
     }
     if(config == null)
