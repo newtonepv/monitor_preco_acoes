@@ -35,3 +35,4 @@
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.csproj.Up2Date
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/monitor.genruntimeconfig.cache
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Debug/net10.0/ref/monitor.dll
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Debug/net10.0/Fastenshtein.dll

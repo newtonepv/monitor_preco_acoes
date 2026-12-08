@@ -44,7 +44,7 @@ void PrintStockInfo(StockQuote quote)
 }
 async Task<EmailSendUseCase> CriarEmailSendUseCase(string hostEmail, string hostAppPassword, string recipient, string smtpHost, int smtpPort)
 {
-    EmailSendUseCase emailSendUseCase = null;
+    EmailSendUseCase? emailSendUseCase = null;
     try{
         emailSendUseCase = await EmailSendUseCase.AsyncConstructor(hostEmail, hostAppPassword, recipient, smtpHost, smtpPort);
     } catch (MailKit.Net.Smtp.SmtpProtocolException)
@@ -141,7 +141,7 @@ if(args.Length==3){
                                                                         await emailSendUseCase.DisconnectEmail();
                                                                         Environment.Exit(1);
                                                                     });
-    Console.WriteLine($"Está monitorando a ação {stockName}");
+    
 
     Console.ReadKey(intercept: true);
     monitoringUseCase.StopMonitoringStockPrice();
