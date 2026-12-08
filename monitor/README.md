@@ -121,6 +121,7 @@ Eu utilizei a IA apenas para pesquisas que fossem durar muito tempo para achar e
 - como transformar a resposta da API de json para uma classe.
 - como resolver alguns problemas de extensão do vs code.
 - string vs String, float vs Float.
+- liste diferentes SmtpHosts smtp.
 
 O resto eu peguei por documentações ou as vezes a IA do google já respondia quando eu pesquisava.
 

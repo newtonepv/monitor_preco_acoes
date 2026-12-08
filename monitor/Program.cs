@@ -42,6 +42,26 @@ void PrintStockInfo(StockQuote quote)
     Console.WriteLine($"Limite superior sugerido: {quote.RegularMarketDayHigh ?? quote.FiftyTwoWeekHigh}");
     Console.WriteLine($"Limite inferior sugerido: {quote.RegularMarketDayLow ?? quote.FiftyTwoWeekLow}");
 }
+async Task<EmailSendUseCase?> CriarEmailSendUseCase(string hostEmail, string hostAppPassword, string recipient, string smtpHost, int smtpPort)
+{
+    try{
+        return await EmailSendUseCase.AsyncConstructor(hostEmail, hostAppPassword, recipient, smtpHost, smtpPort);
+    } catch (MailKit.Net.Smtp.SmtpProtocolException)
+    {
+        Console.WriteLine("Corrija os dados sobre o host e a senha do app");
+        return null;
+    } catch(Exception e) when(e is System.UriFormatException or System.Net.Sockets.SocketException)
+    {
+        Console.WriteLine("Insira um servidor smtp válido");
+        return null;
+    }
+    catch (TimeoutException e)
+    {
+        Console.WriteLine(e.Message);
+        return null;
+    }
+        
+}
 
 async Task<Config> ReadConfigs()
 {
@@ -96,27 +116,31 @@ if(args.Length==3){
     
     Config config = await ReadConfigs();
 
-    EmailSendUseCase emailSendUseCase;
-    try{
-        emailSendUseCase = await EmailSendUseCase.AsyncConstructor(config.HostEmail, config.HostAppPassword, config.Recipient, config.SmtpHost, config.SmtpPort);
-    } catch (Exception e) when(e is MailKit.Net.Smtp.SmtpProtocolException)
+    EmailSendUseCase? emailSendUseCase;
+    emailSendUseCase = await CriarEmailSendUseCase(config.HostEmail, config.HostAppPassword, config.Recipient, config.SmtpHost, config.SmtpPort);
+    if (emailSendUseCase==null)
     {
-        Console.WriteLine("Corrija os dados sobre o host e a senha do app");
         return;
     }
+    
         
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase(config.StockPricesAPIKey);
 
+
     monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, config.TimeoutMinutes,
-                                                                    async price => await emailSendUseCase.SendEmail($"O preço da ação {stockName} esta fora dos limites que você estabeleceu", 
+                                                                    async price => {
+                                                                                    Console.WriteLine($"Enviou email, aguardando {config.TimeoutMinutes} minutos para monitorar denovo");
+                                                                                    await emailSendUseCase.SendEmail($"O preço da ação {stockName} esta fora dos limites que você estabeleceu", 
                                                                                                                     emailTextBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL), 
-                                                                                                                    emailHtmlBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL)),
+                                                                                                                    emailHtmlBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL));
+                                                                                                                    },
                                                                     async error => 
                                                                     {
                                                                         monitoringUseCase.StopMonitoringStockPrice();
                                                                         await emailSendUseCase.DisconnectEmail();
                                                                         Environment.Exit(1);
                                                                     });
+    Console.WriteLine($"Está monitorando a ação {stockName}");
 
     Console.ReadKey(intercept: true);
     monitoringUseCase.StopMonitoringStockPrice();

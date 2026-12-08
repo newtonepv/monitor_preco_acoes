@@ -18,61 +18,6 @@
           }
         }
       },
-      "Microsoft.NET.ILLink.Tasks/10.0.15": {
-        "type": "package",
-        "build": {
-          "build/Microsoft.NET.ILLink.Tasks.props": {}
-        }
-      },
-      "MimeKit.Core/5.0.0": {
-        "type": "package",
-        "compile": {
-          "lib/net10.0/MimeKit.Core.dll": {
-            "related": ".dll.config;.pdb;.xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/MimeKit.Core.dll": {
-            "related": ".dll.config;.pdb;.xml"
-          }
-        }
-      },
-      "System.Reactive/7.0.0": {
-        "type": "package",
-        "compile": {
-          "ref/net8.0/System.Reactive.dll": {}
-        },
-        "runtime": {
-          "lib/net8.0/System.Reactive.dll": {}
-        },
-        "build": {
-          "build/System.Reactive.targets": {}
-        }
-      }
-    },
-    "net10.0/linux-x64": {
-      "MailKit/5.0.0": {
-        "type": "package",
-        "dependencies": {
-          "MimeKit.Core": "5.0.0"
-        },
-        "compile": {
-          "lib/net10.0/MailKit.dll": {
-            "related": ".dll.config;.pdb;.xml"
-          }
-        },
-        "runtime": {
-          "lib/net10.0/MailKit.dll": {
-            "related": ".dll.config;.pdb;.xml"
-          }
-        }
-      },
-      "Microsoft.NET.ILLink.Tasks/10.0.15": {
-        "type": "package",
-        "build": {
-          "build/Microsoft.NET.ILLink.Tasks.props": {}
-        }
-      },
       "MimeKit.Core/5.0.0": {
         "type": "package",
         "compile": {
@@ -140,39 +85,6 @@
         "lib/netstandard2.1/MailKit.xml",
         "mailkit.5.0.0.nupkg.sha512",
         "mailkit.nuspec"
-      ]
-    },
-    "Microsoft.NET.ILLink.Tasks/10.0.15": {
-      "sha512": "+XpSq/MPoKhudyBAW8eTUQRRpJDTX7Hg7PlMJCzRO8GIf7UclXqYhzaWYoyIfhjaL53i+ONtq8AwO6FxPowsww==",
-      "type": "package",
-      "path": "microsoft.net.illink.tasks/10.0.15",
-      "hasTools": true,
-      "files": [
-        ".nupkg.metadata",
-        "Icon.png",
-        "Sdk/Sdk.props",
-        "THIRD-PARTY-NOTICES.TXT",
-        "analyzers/dotnet/cs/ILLink.CodeFixProvider.dll",
-        "analyzers/dotnet/cs/ILLink.RoslynAnalyzer.dll",
-        "build/Microsoft.NET.ILLink.Analyzers.props",
-        "build/Microsoft.NET.ILLink.Tasks.props",
-        "build/Microsoft.NET.ILLink.targets",
-        "microsoft.net.illink.tasks.10.0.15.nupkg.sha512",
-        "microsoft.net.illink.tasks.nuspec",
-        "tools/net/ILLink.Tasks.deps.json",
-        "tools/net/ILLink.Tasks.dll",
-        "tools/net/Mono.Cecil.Mdb.dll",
-        "tools/net/Mono.Cecil.Pdb.dll",
-        "tools/net/Mono.Cecil.Rocks.dll",
-        "tools/net/Mono.Cecil.dll",
-        "tools/net/Sdk/Sdk.props",
-        "tools/net/build/Microsoft.NET.ILLink.Analyzers.props",
-        "tools/net/build/Microsoft.NET.ILLink.Tasks.props",
-        "tools/net/build/Microsoft.NET.ILLink.targets",
-        "tools/net/illink.deps.json",
-        "tools/net/illink.dll",
-        "tools/net/illink.runtimeconfig.json",
-        "useSharedDesignerContext.txt"
       ]
     },
     "MimeKit.Core/5.0.0": {
@@ -243,7 +155,6 @@
   "projectFileDependencyGroups": {
     "net10.0": [
       "MailKit >= 5.0.0",
-      "Microsoft.NET.ILLink.Tasks >= 10.0.15",
       "System.Reactive >= 7.0.0"
     ]
   },
@@ -296,12 +207,6 @@
             "target": "Package",
             "version": "[5.0.0, )"
           },
-          "Microsoft.NET.ILLink.Tasks": {
-            "suppressParent": "All",
-            "target": "Package",
-            "version": "[10.0.15, )",
-            "autoReferenced": true
-          },
           "System.Reactive": {
             "target": "Package",
             "version": "[7.0.0, )"
@@ -318,16 +223,6 @@
         ],
         "assetTargetFallback": true,
         "warn": true,
-        "downloadDependencies": [
-          {
-            "name": "Microsoft.AspNetCore.App.Runtime.linux-x64",
-            "version": "[10.0.15, 10.0.15]"
-          },
-          {
-            "name": "Microsoft.NETCore.App.Runtime.linux-x64",
-            "version": "[10.0.15, 10.0.15]"
-          }
-        ],
         "frameworkReferences": {
           "Microsoft.NETCore.App": {
             "privateAssets": "all"
@@ -608,11 +503,6 @@
           "System.Xml.XPath": "(,4.3.32767]",
           "System.Xml.XPath.XDocument": "(,5.0.32767]"
         }
-      }
-    },
-    "runtimes": {
-      "linux-x64": {
-        "#import": []
       }
     }
   }

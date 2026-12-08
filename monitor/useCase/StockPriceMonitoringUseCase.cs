@@ -22,7 +22,6 @@ class StockPriceMonitoringUseCase
                 if( price > upperBound || price < lowerBound)
                 {
                     outOfBoundsCallback(price);
-                    Console.WriteLine($"Enviou email, aguardando {timeoutMinutes} para monitorar denovo");
                     Task.Delay(TimeSpan.FromMinutes(timeoutMinutes)).Wait();
                 }
             },

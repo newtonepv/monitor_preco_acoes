@@ -21,18 +21,28 @@ public class EmailSendUseCase
 
     public static async Task<EmailSendUseCase> AsyncConstructor(string host, string appPassWord, string recipient, string smtpHost, int smtpPort){//factory para poder fazer um construtor assíncrono
         EmailSendUseCase instance = new EmailSendUseCase(host, appPassWord, recipient);
+        
+
         await instance.ConnectAsync(smtpHost, smtpPort);
         return instance;
     }
 
     private async Task ConnectAsync(string smtpHost, int smtpPort)
     {   
-        await _smtp.ConnectAsync(smtpHost, smtpPort, SecureSocketOptions.Auto);
-        await _smtp.AuthenticateAsync(_host, _appPassWord);
+
+        CancellationToken ct = new CancellationTokenSource(TimeSpan.FromSeconds(30)).Token;
+        try{
+            await _smtp.ConnectAsync(smtpHost, smtpPort, SecureSocketOptions.Auto, ct);
+            await _smtp.AuthenticateAsync(_host, _appPassWord, ct);
+        }catch (OperationCanceledException)
+        {
+            throw new TimeoutException("A conexão com o email não respondeu em 15seg, provávelmente a porta selecionada não é compativel com o host smtp informado");
+        }
         
     }
 
     public async Task SendEmail(string emailSubject, string emailBodyTxt, string emailBodyHtml){
+
         MimeMessage message = new MimeMessage();
         message.From.Add(new MailboxAddress("Monitor de ações", _host));
         message.To.Add(new MailboxAddress("Destinatário", _recipient));
