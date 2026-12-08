@@ -407,3 +407,4 @@
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Release/net10.0/linux-x64/monitor.pdb
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Release/net10.0/linux-x64/monitor.genruntimeconfig.cache
 /home/newton/Documents/GitHub/monitor_preco_acoes/monitor/obj/Release/net10.0/linux-x64/ref/monitor.dll
+/home/newton/Documents/GitHub/monitor_preco_acoes/monitor/bin/Release/net10.0/linux-x64/Fastenshtein.dll

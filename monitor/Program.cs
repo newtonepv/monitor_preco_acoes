@@ -3,24 +3,57 @@ using System.Text.Json;
 using Monitor.data;
 using Monitor.useCase;
 
-string emailHtmlBodyMaker(double price, string stockName, double lowerBound, double upperBound, string brokerURL)
+string EmailHtmlBodyMaker(double price, string stockName, double lowerBound, double upperBound, string brokerURL, bool buyOrder)
 {
-    return $@"
-                <h3>Alerta: {stockName} saiu dos limites</h3>
-                <p>Preço atual: <b>{price}</b></p>
-                <ul>          
-                    <li>Limite superior: {upperBound.ToString()}</li>
-                    <li>Limite inferior: {lowerBound.ToString()}</li>
-                </ul>
-                <p><a href=""{brokerURL}"">Link customizado informado por você</a></p>";
+    if(buyOrder){
+        return $@"
+            <h3>Alerta: {stockName} passou do limite inferior</h3>
+            <p>Preço atual: <b>{price}</b></p>
+            <ul>          
+                <li>Limite inferior: {lowerBound}</li>
+                <li>Diferença: {(lowerBound-price).ToString()}</li>
+            </ul>
+            <p><a href=""{brokerURL}"">Acesse o seu broker</a></p>";
+    }
+    else
+    {
+        return $@"
+            <h3>Alerta: {stockName} passou do limite superior</h3>
+            <p>Preço atual: <b>{price}</b></p>
+            <ul>          
+                <li>Limite superior: {upperBound}</li>
+                <li>Diferença: {(price-upperBound).ToString()}</li>
+            </ul>
+            <p><a href=""{brokerURL}"">Acesse o seu broker</a></p>";
+    }
 }
-string emailTextBodyMaker(double price, string stockName, double lowerBound, double upperBound, string brokerURL)
+string EmailTextBodyMaker(double price, string stockName, double lowerBound, double upperBound, string brokerURL, bool buyOrder)
 {
-    return $"Alerta: {stockName} saiu dos limites.\n" +
-                        $"Preço atual: {price}\n" +
-                        $"Limite superior: {upperBound.ToString()}\n" +
-                        $"Limite inferior: {lowerBound.ToString()}\n" +
-                        $"Acesse seu broker: {brokerURL}";
+    if(buyOrder){
+        return $"Alerta: {stockName} passou do limite inferior.\n" +
+                $"Preço atual: {price}\n" +
+                $"Limite inferior: {lowerBound}\n" +
+                $"Diferença: {(lowerBound-price).ToString()}\n" +
+                $"Acesse seu broker: {brokerURL}";
+    }
+    else
+    {
+        return $"Alerta: {stockName} passou do limite superior.\n" +
+                $"Preço atual: {price}\n" +
+                $"Limite superior: {upperBound}\n" +
+                $"Diferença: {(price-upperBound).ToString()}\n" +
+                $"Acesse seu broker: {brokerURL}";
+    }
+}
+string EmailSubjectMaker(double price, string stockName, double lowerBound, double upperBound, string brokerURL, bool buyOrder)
+{
+    if(buyOrder){
+        return $"Alerta: Compre a ação {stockName}!\n";
+    }
+    else
+    {
+        return $"Alerta: Venda a ação {stockName}!\n";
+    }
 }
 
 void PrintStockInfo(StockQuote quote)
@@ -42,7 +75,7 @@ void PrintStockInfo(StockQuote quote)
     Console.WriteLine($"Limite superior sugerido: {quote.RegularMarketDayHigh ?? quote.FiftyTwoWeekHigh}");
     Console.WriteLine($"Limite inferior sugerido: {quote.RegularMarketDayLow ?? quote.FiftyTwoWeekLow}");
 }
-async Task<EmailSendUseCase> CriarEmailSendUseCase(string hostEmail, string hostAppPassword, string recipient, string smtpHost, int smtpPort)
+async Task<EmailSendUseCase> CreateEmailSendUseCase(string hostEmail, string hostAppPassword, string recipient, string smtpHost, int smtpPort)
 {
     EmailSendUseCase? emailSendUseCase = null;
     try{
@@ -123,18 +156,19 @@ if(args.Length==3){
     
     Config config = await ReadConfigs();
 
-    EmailSendUseCase emailSendUseCase= await CriarEmailSendUseCase(config.HostEmail, config.HostAppPassword, config.Recipient, config.SmtpHost, config.SmtpPort);
+    EmailSendUseCase emailSendUseCase= await CreateEmailSendUseCase(config.HostEmail, config.HostAppPassword, config.Recipient, config.SmtpHost, config.SmtpPort);
         
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase(config.StockPricesAPIKey);
 
 
     monitoringUseCase.MonitorStockPrice(stockName, upperBound, lowerBound, config.TimeoutMinutes,
-                                                                    async price => {
+                                                                    async (price,isPriceBelow) => {
+                                                                                    await emailSendUseCase.SendEmail(
+                                                                                                                    EmailSubjectMaker(price, stockName, lowerBound, upperBound, config.BrokerURL, isPriceBelow), 
+                                                                                                                    EmailTextBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL, isPriceBelow), 
+                                                                                                                    EmailHtmlBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL, isPriceBelow));
                                                                                     Console.WriteLine($"Enviou email, aguardando {config.TimeoutMinutes} minutos para monitorar denovo");
-                                                                                    await emailSendUseCase.SendEmail($"O preço da ação {stockName} esta fora dos limites que você estabeleceu", 
-                                                                                                                    emailTextBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL), 
-                                                                                                                    emailHtmlBodyMaker(price, stockName, lowerBound, upperBound, config.BrokerURL));
-                                                                                                                    },
+                                                                                    },
                                                                     async error => 
                                                                     {
                                                                         monitoringUseCase.StopMonitoringStockPrice();

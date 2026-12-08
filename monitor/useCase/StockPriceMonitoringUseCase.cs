@@ -16,7 +16,7 @@ class StockPriceMonitoringUseCase
     }
 
 
-    public void MonitorStockPrice(string stockName, double upperBound, double lowerBound, int timeoutMinutes,Action<double> outOfBoundsCallback, Action<string> errorCallback)
+    public void MonitorStockPrice(string stockName, double upperBound, double lowerBound, int timeoutMinutes,Action<double, bool> outOfBoundsCallback, Action<string> errorCallback)
     {
         _subscription = _stockPriceRepo.ObserveStock(stockName).Subscribe(
             price =>
@@ -27,7 +27,7 @@ class StockPriceMonitoringUseCase
                 }
                 if( price > upperBound || price < lowerBound)
                 {
-                    outOfBoundsCallback(price);
+                    outOfBoundsCallback(price, price < lowerBound);
                     Task.Delay(TimeSpan.FromMinutes(timeoutMinutes)).Wait();
                 }
             },

@@ -56,7 +56,7 @@ public class EmailSendUseCase
         
         try{
             await MailKit.IMailTransportExtensions.SendAsync(_smtp, message);
-        }catch(Exception)
+        }catch(MailKit.Net.Smtp.SmtpCommandException)
         {
             Console.WriteLine("Corrija o email do destinatário");
         }
