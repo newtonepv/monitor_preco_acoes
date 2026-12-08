@@ -42,25 +42,27 @@ void PrintStockInfo(StockQuote quote)
     Console.WriteLine($"Limite superior sugerido: {quote.RegularMarketDayHigh ?? quote.FiftyTwoWeekHigh}");
     Console.WriteLine($"Limite inferior sugerido: {quote.RegularMarketDayLow ?? quote.FiftyTwoWeekLow}");
 }
-async Task<EmailSendUseCase?> CriarEmailSendUseCase(string hostEmail, string hostAppPassword, string recipient, string smtpHost, int smtpPort)
+async Task<EmailSendUseCase> CriarEmailSendUseCase(string hostEmail, string hostAppPassword, string recipient, string smtpHost, int smtpPort)
 {
+    EmailSendUseCase emailSendUseCase = null;
     try{
-        return await EmailSendUseCase.AsyncConstructor(hostEmail, hostAppPassword, recipient, smtpHost, smtpPort);
+        emailSendUseCase = await EmailSendUseCase.AsyncConstructor(hostEmail, hostAppPassword, recipient, smtpHost, smtpPort);
     } catch (MailKit.Net.Smtp.SmtpProtocolException)
     {
         Console.WriteLine("Corrija os dados sobre o host e a senha do app");
-        return null;
+        Environment.Exit(1);
     } catch(Exception e) when(e is System.UriFormatException or System.Net.Sockets.SocketException)
     {
         Console.WriteLine("Insira um servidor smtp válido");
-        return null;
+        Environment.Exit(1);
     }
     catch (TimeoutException e)
     {
         Console.WriteLine(e.Message);
-        return null;
+        Environment.Exit(1);
     }
-        
+    
+    return emailSendUseCase!;
 }
 
 async Task<Config> ReadConfigs()
@@ -77,6 +79,11 @@ async Task<Config> ReadConfigs()
     catch (JsonException e) when (e.Message.Contains("The JSON value could not be converted to System.Int32"))
     {
         Console.WriteLine("Digite um numero inteiro no campo 'TimeoutMinutes' e no campo 'SmtpPort' do config.json");
+        Environment.Exit(1);
+    }
+    catch (JsonException e) when (e.Message.Contains("The JSON value could not be converted to System.String."))
+    {
+        Console.WriteLine("Envolva com \" os camposHostEmail, \"HostAppPassword\", \"Recipient\", \"StockPricesAPIKey\", \"BrokerURL\" e \"SmtpHost\" e no campo 'SmtpPort' do config.json");
         Environment.Exit(1);
     }
     if(config == null)
@@ -116,13 +123,7 @@ if(args.Length==3){
     
     Config config = await ReadConfigs();
 
-    EmailSendUseCase? emailSendUseCase;
-    emailSendUseCase = await CriarEmailSendUseCase(config.HostEmail, config.HostAppPassword, config.Recipient, config.SmtpHost, config.SmtpPort);
-    if (emailSendUseCase==null)
-    {
-        return;
-    }
-    
+    EmailSendUseCase emailSendUseCase= await CriarEmailSendUseCase(config.HostEmail, config.HostAppPassword, config.Recipient, config.SmtpHost, config.SmtpPort);
         
     StockPriceMonitoringUseCase monitoringUseCase = new StockPriceMonitoringUseCase(config.StockPricesAPIKey);
 
